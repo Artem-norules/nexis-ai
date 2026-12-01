@@ -3,9 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мобильное управление — Nexis AI</title>
+    <title>Мобильное управление — справка Nexis AI</title>
+    <meta name="description" content="Управление компьютером с телефона через Nexis AI: включение на ПК, PIN, подключение, сессии и безопасность.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nexis-ai.ru/help/mobile.html">
+    <meta name="keywords" content="мобильное управление Nexis, телефон, remote">
+    <meta name="author" content="Nexis AI">
     <meta name="theme-color" content="#09090b">
-    <link rel="icon" href="../icon.png">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Nexis AI">
+    <meta property="og:title" content="Мобильное управление — справка Nexis AI">
+    <meta property="og:description" content="Управление компьютером с телефона через Nexis AI: включение на ПК, PIN, подключение, сессии и безопасность.">
+    <meta property="og:url" content="https://nexis-ai.ru/help/mobile.html">
+    <meta property="og:image" content="https://nexis-ai.ru/icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Мобильное управление — справка Nexis AI">
+    <meta name="twitter:description" content="Управление компьютером с телефона через Nexis AI: включение на ПК, PIN, подключение, сессии и безопасность.">
+    <meta name="twitter:image" content="https://nexis-ai.ru/icon.png">
+    <link rel="icon" href="../icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="../icon.png">
+    <link rel="manifest" href="../site.webmanifest">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -68,36 +87,147 @@
 </div>
 
 <main class="page-content">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-        <div class="prose">
-            <p class="text-accent text-xs font-medium uppercase tracking-wider mb-2">Справка</p>
-            <h1>Мобильное управление</h1>
-            <p class="doc-meta">Управление ПК с телефона через защищённый туннель.</p>
+    <div class="help-layout">
+        <aside class="help-sidebar">
+            <div class="help-page-title">Мобильное управление</div>
+            <nav class="help-toc" role="tablist" aria-label="Разделы">
+                <button type="button" class="help-toc-item active" data-panel="what-is" role="tab" aria-selected="true">Что это</button>
+                <button type="button" class="help-toc-item" data-panel="enable" role="tab" aria-selected="false">Включение на ПК</button>
+                <button type="button" class="help-toc-item" data-panel="connect" role="tab" aria-selected="false">Подключение</button>
+                <button type="button" class="help-toc-item" data-panel="features" role="tab" aria-selected="false">Возможности</button>
+                <button type="button" class="help-toc-item" data-panel="sessions" role="tab" aria-selected="false">Сессии</button>
+                <button type="button" class="help-toc-item" data-panel="safety" role="tab" aria-selected="false">Безопасность</button>
+                <button type="button" class="help-toc-item" data-panel="tips" role="tab" aria-selected="false">Советы</button>
+                <button type="button" class="help-toc-item" data-panel="troubleshoot" role="tab" aria-selected="false">Не подключается</button>
+            </nav>
+        </aside>
+        <div class="help-panels">
+            <div class="help-panel active" data-panel="what-is" role="tabpanel">
+                <div class="prose">
 
-            <h2>Как это работает</h2>
-            <p>На компьютере поднимается локальный веб-сервер (Flask). Для доступа из интернета используется <strong>ngrok</strong> (или прямой доступ в локальной сети). На телефоне открывается страница по ссылке; вход защищён PIN-кодом.</p>
+                    <h1>Мобильное управление</h1>
+                    <p class="doc-meta">Телефон как пульт: команды выполняются на вашем ПК.</p>
+                    <p>На компьютере запущен Nexis, на телефоне открыта панель управления. Вы нажимаете кнопки или отправляете текст — действие выполняется на ПК. Телефон сам по себе программы Windows не запускает: он только передаёт ваши указания.</p>
+                    <p>Так удобно с дивана поставить музыку на паузу, запустить сохранённую команду или попросить ассистента что-то сделать, не подходя к столу.</p>
+                    <div class="help-note">Пока служба на ПК выключена или компьютер спит, с телефона подключиться нельзя.</div>
 
-            <h2>Включение</h2>
-            <ol>
-                <li>В настройках включите мобильный доступ.</li>
-                <li>Задайте PIN (хранится в конфигурации).</li>
-                <li>При необходимости включите ngrok и укажите порт.</li>
-                <li>Отсканируйте QR или скопируйте URL на телефон.</li>
-            </ol>
-            <p>Можно включить автозапуск сервера вместе с приложением.</p>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="enable" role="tabpanel">
+                <div class="prose">
 
-            <h2>Возможности</h2>
-            <p>Удалённые команды, быстрые действия, статус системы — в рамках того, что отдаёт API ассистента. Это не полноценный удалённый рабочий стол, а удобный пульт для частых операций.</p>
+                    <h1>Как включить на компьютере</h1>
+                    <p class="doc-meta">Настройки Nexis → мобильное управление.</p>
+                    <ol class="help-steps">
+                        <li>Откройте настройки и найдите раздел мобильного управления (мобильная версия / remote).</li>
+                        <li>Придумайте PIN-код: его введёте на телефоне. Не используйте слишком простой набор вроде 0000, если планируете доступ не только из дома.</li>
+                        <li>Запустите службу кнопкой старта.</li>
+                        <li>Посмотрите на экране адрес для подключения и подсказки. При наличии QR-кода его можно отсканировать телефоном.</li>
+                        <li>Если нужен доступ не только из домашней Wi‑Fi, включите удалённый доступ отдельным переключателем в том же разделе и дождитесь обновления адреса.</li>
+                    </ol>
+                    <p>Оставьте Nexis запущенным — при полном закрытии программы доступ с телефона прекратится.</p>
 
-            <h2>Безопасность</h2>
-            <ul>
-                <li>Не сообщайте PIN и публичный URL посторонним.</li>
-                <li>Отключайте мобильный доступ, когда он не нужен.</li>
-                <li>В публичных сетях предпочитайте ngrok с ограниченным временем жизни сессии.</li>
-            </ul>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="connect" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Как подключиться с телефона</h1>
+                    <p class="doc-meta">Браузер или оболочка-приложение — суть одна.</p>
+                    <h2>Домашняя сеть</h2>
+                    <ol class="help-steps">
+                        <li>Подключите телефон к той же Wi‑Fi, что и компьютер.</li>
+                        <li>Откройте в браузере адрес, который показал Nexis (или отсканируйте QR).</li>
+                        <li>Введите PIN.</li>
+                        <li>После успешного входа откроется панель: команды, чат, статус — в зависимости от версии.</li>
+                    </ol>
+                    <h2>Из другой сети</h2>
+                    <p>Включите на ПК удалённый доступ, возьмите актуальный адрес с экрана настроек и откройте его на телефоне (мобильный интернет или другой Wi‑Fi). PIN тот же.</p>
+                    <div class="help-note">Гостевой режим Wi‑Fi у роутера часто «изолирует» устройства друг от друга. Если локально не коннектится — проверьте, не в гостевой сети ли телефон.</div>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="features" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Что можно делать с телефона</h1>
+                    <p class="doc-meta">Типичный набор панели.</p>
+                    <ul>
+                        <li>отправить текстовую команду ассистенту и увидеть ответ;</li>
+                        <li>запустить сохранённые на ПК команды (макросы);</li>
+                        <li>базовые действия вроде громкости или горячих клавиш — если они вынесены на панель;</li>
+                        <li>посмотреть, что ПК онлайн, и недавние действия с телефона;</li>
+                        <li>завершить сессию, когда закончили.</li>
+                    </ul>
+                    <p>Точный набор кнопок зависит от версии панели; логика всегда одна — всё исполняется на компьютере под вашим пользователем Windows.</p>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="sessions" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Сессии и выход</h1>
+                    <p class="doc-meta">Чтобы не вводить PIN каждые две минуты — и чтобы отозвать доступ.</p>
+                    <p>После ввода PIN создаётся сессия: телефон запоминается на время. Можно пользоваться панелью, не вводя код снова и снова.</p>
+                    <p>Если телефон потерян или PIN мог увидеть кто-то ещё:</p>
+                    <ul>
+                        <li>выйдите из панели на самом устройстве, если оно ещё у вас;</li>
+                        <li>в списке сессий завершите лишние;</li>
+                        <li>смените PIN в настройках на ПК;</li>
+                        <li>при необходимости остановите службу мобильного доступа полностью.</li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="safety" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Безопасность</h1>
+                    <p class="doc-meta">Телефон с доступом ≈ человек за вашим столом.</p>
+                    <ul>
+                        <li>сложный PIN, разные для важных сервисов;</li>
+                        <li>удалённый доступ — только когда нужен, не «всегда на всякий случай»;</li>
+                        <li>не открывайте панель на чужом телефоне и не сохраняйте PIN в публичных заметках;</li>
+                        <li>после работы в чужой сети завершайте сессию;</li>
+                        <li>помните, что команда «выключи ПК» или ввод текста реально затронет ваш компьютер.</li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="tips" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Советы по стабильной работе</h1>
+                    <ul>
+                        <li>Сначала отладьте подключение дома в одной Wi‑Fi.</li>
+                        <li>Для постоянного удалённого доступа ПК не должен уходить в глубокий сон.</li>
+                        <li>Важные сценарии сначала проверьте в десктопе, потом вызывайте с телефона.</li>
+                        <li>Обновили Nexis — перепроверьте, что служба мобильного доступа снова запущена.</li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="troubleshoot" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Если не подключается</h1>
+                    <p class="doc-meta">Идите по списку сверху вниз.</p>
+                    <ul>
+                        <li>служба на ПК запущена, Nexis не закрыт;</li>
+                        <li>PIN совпадает с тем, что в настройках (раскладка, лишние пробелы);</li>
+                        <li>для локального режима — одна Wi‑Fi, не гостевая сеть;</li>
+                        <li>адрес на экране актуален (после включения удалённого доступа он мог измениться);</li>
+                        <li>брандмауэр Windows не блокирует Nexis — при первом запуске службы подтвердите доступ;</li>
+                        <li>попробуйте другой браузер на телефоне или режим инкогнито без старых вкладок.</li>
+                    </ul>
+                    <div class="help-note">Ошибка сети в логах бота Telegram и «не открывается панель с телефона» — разные истории. Здесь речь только про связь телефона с Nexis на ПК.</div>
+
+                </div>
+            </div>
         </div>
     </div>
 </main>
+
 
 <footer>
     <div class="footer-main">

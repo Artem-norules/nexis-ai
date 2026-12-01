@@ -3,9 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лицензия и вход — Nexis AI</title>
+    <title>Лицензия и вход — справка Nexis AI</title>
+    <meta name="description" content="Регистрация и вход в Nexis AI: подтверждение email, ключ активации, привязка устройства, подписка и перенос на другой ПК.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nexis-ai.ru/help/license.html">
+    <meta name="keywords" content="лицензия Nexis, вход, ключ активации, подписка">
+    <meta name="author" content="Nexis AI">
     <meta name="theme-color" content="#09090b">
-    <link rel="icon" href="../icon.png">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Nexis AI">
+    <meta property="og:title" content="Лицензия и вход — справка Nexis AI">
+    <meta property="og:description" content="Регистрация и вход в Nexis AI: подтверждение email, ключ активации, привязка устройства, подписка и перенос на другой ПК.">
+    <meta property="og:url" content="https://nexis-ai.ru/help/license.html">
+    <meta property="og:image" content="https://nexis-ai.ru/icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Лицензия и вход — справка Nexis AI">
+    <meta name="twitter:description" content="Регистрация и вход в Nexis AI: подтверждение email, ключ активации, привязка устройства, подписка и перенос на другой ПК.">
+    <meta name="twitter:image" content="https://nexis-ai.ru/icon.png">
+    <link rel="icon" href="../icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="../icon.png">
+    <link rel="manifest" href="../site.webmanifest">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -68,39 +87,126 @@
 </div>
 
 <main class="page-content">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-        <div class="prose">
-            <p class="text-accent text-xs font-medium uppercase tracking-wider mb-2">Справка</p>
-            <h1>Лицензия и вход</h1>
-            <p class="doc-meta">Покупка ключа, авторизация и привязка устройства.</p>
+    <div class="help-layout">
+        <aside class="help-sidebar">
+            <div class="help-page-title">Лицензия и вход</div>
+            <nav class="help-toc" role="tablist" aria-label="Разделы">
+                <button type="button" class="help-toc-item active" data-panel="access" role="tab" aria-selected="true">Как получить доступ</button>
+                <button type="button" class="help-toc-item" data-panel="register" role="tab" aria-selected="false">Регистрация</button>
+                <button type="button" class="help-toc-item" data-panel="login" role="tab" aria-selected="false">Вход в программу</button>
+                <button type="button" class="help-toc-item" data-panel="device" role="tab" aria-selected="false">Привязка устройства</button>
+                <button type="button" class="help-toc-item" data-panel="subscription" role="tab" aria-selected="false">Подписка</button>
+                <button type="button" class="help-toc-item" data-panel="transfer" role="tab" aria-selected="false">Смена компьютера</button>
+                <button type="button" class="help-toc-item" data-panel="security" role="tab" aria-selected="false">Безопасность аккаунта</button>
+                <button type="button" class="help-toc-item" data-panel="troubleshoot" role="tab" aria-selected="false">Ошибки входа</button>
+            </nav>
+        </aside>
+        <div class="help-panels">
+            <div class="help-panel active" data-panel="access" role="tabpanel">
+                <div class="prose">
 
-            <h2>Как получить доступ</h2>
-            <ol>
-                <li>В Telegram-боте <a href="https://t.me/norules_nexisaibot" target="_blank" rel="noopener">@norules_nexisaibot</a> выберите тариф и оплатите.</li>
-                <li>После подтверждения оплаты бот выдаёт одноразовый ключ вида <code>VA-…</code>.</li>
-                <li>В приложении введите ключ — происходит обмен на токены через Supabase Edge Function.</li>
-            </ol>
+                    <h1>Как получить доступ</h1>
+                    <p class="doc-meta">Сайт, бот, оплата, ключ.</p>
+                    <p>Nexis активируется через официальный Telegram-бот: выбор тарифа, оплата, получение ключа. Актуальные цены и условия — в разделе «Цены» на сайте и в самом боте.</p>
+                    <p>Ключ активации нужен при первом входе на устройстве. Дальше достаточно email и пароля, пока действует подписка и привязка.</p>
 
-            <h2>Привязка к устройству</h2>
-            <p>Ключ привязывается к идентификатору устройства. Смена ПК требует ручной развязки (обратитесь в поддержку). Это защищает от массового распространения одного ключа.</p>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="register" role="tabpanel">
+                <div class="prose">
 
-            <h2>Проверка подписки</h2>
-            <p>При каждом восстановлении сессии клиент:</p>
-            <ul>
-                <li>обновляет токен;</li>
-                <li>сверяет привязку устройства;</li>
-                <li>проверяет активность подписки на сервере (<code>expires_at</code>).</li>
-            </ul>
-            <p>Офлайн-grace (ограниченный период без сети) действует только если последняя онлайн-проверка подтвердила активную подписку. Смена системной даты на ПК не обходит серверную проверку.</p>
+                    <h1>Регистрация в боте</h1>
+                    <p class="doc-meta">Почта подтверждается кодом — чужой ящик просто так не привязать.</p>
+                    <ol class="help-steps">
+                        <li>Откройте официального бота и начните сценарий регистрации.</li>
+                        <li>Укажите имя и другие запрашиваемые данные.</li>
+                        <li>Введите email. На почту придёт код подтверждения.</li>
+                        <li>Введите код в боте. Без этого шага дальше к паролю перейти нельзя.</li>
+                        <li>Придумайте пароль (минимум 8 символов) и повторите его.</li>
+                        <li>После оплаты получите одноразовый ключ активации для программы.</li>
+                    </ol>
+                    <div class="help-note">Письмо с кодом иногда попадает в «Спам». Код никому не пересылайте — даже если «поддержка» просит в личке.</div>
 
-            <h2>Хранение токенов</h2>
-            <p>Access / refresh токены сохраняются в системном хранилище учётных данных (Windows Credential Manager / аналог), а не в открытом виде в файлах конфигурации.</p>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="login" role="tabpanel">
+                <div class="prose">
 
-            <h2>Тарифы</h2>
-            <p>На всех тарифах одинаковый полный функционал. Отличается только срок: месяц, год или «навсегда» (разовая оплата). Актуальные цены — на странице <a href="../prices.html">Цены</a>.</p>
+                    <h1>Вход в Nexis AI</h1>
+                    <p class="doc-meta">Email, пароль, ключ на новом ПК.</p>
+                    <ol class="help-steps">
+                        <li>Запустите приложение.</li>
+                        <li>Введите email и пароль, заданные при регистрации.</li>
+                        <li>Если это первое устройство (или вход после отвязки) — вставьте ключ из бота.</li>
+                        <li>Дождитесь успешного входа. Сессия сохранится, пока вы не выйдете или не истечёт доступ.</li>
+                    </ol>
+                    <p>Постоянный интернет для каждого клика не обязателен, но для первого входа и периодической проверки подписки сеть нужна.</p>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="device" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Привязка к устройству</h1>
+                    <p class="doc-meta">Один активный компьютер — защита от простого копирования ключа.</p>
+                    <p>После активации лицензия связывается с этим ПК. На другом компьютере тот же аккаунт без отвязки не войдёт — так задумано.</p>
+                    <p>Сообщение вроде «аккаунт привязан к другому устройству» значит: либо вы уже активировали Nexis на другой машине, либо сменилось железо/система так, что устройство выглядит новым.</p>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="subscription" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Подписка</h1>
+                    <p class="doc-meta">Срок доступа и что будет после окончания.</p>
+                    <p>Пока тариф активен, вход разрешён. Ближе к окончанию или после него программа попросит продлить доступ через бота.</p>
+                    <p>Краткий офлайн после успешной онлайн-проверки может допускаться, но это не замена оплаченной подписке: рассчитывайте продлевать вовремя, если работаете постоянно.</p>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="transfer" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Смена компьютера</h1>
+                    <p class="doc-meta">Переезд, переустановка Windows, новый ноутбук.</p>
+                    <p>Нужна отвязка старого устройства. Напишите в официальную поддержку или используйте инструкцию в боте (если есть команда на перенос). Опишите ситуацию: новый ПК, переустановка, замена диска.</p>
+                    <p>Не покупайте второй ключ «наугад», пока не уточните правила переноса для вашего тарифа.</p>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="security" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Безопасность</h1>
+                    <ul>
+                        <li>не передавайте ключ активации и пароль;</li>
+                        <li>ключ одноразовый — после активации он не должен сработать снова;</li>
+                        <li>код с почты только в боте, не в сторонних формах;</li>
+                        <li>выходите из аккаунта на чужом компьютере.</li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="troubleshoot" role="tabpanel">
+                <div class="prose">
+
+                    <h1>Ошибки входа</h1>
+                    <p class="doc-meta">Что обычно означает текст на экране.</p>
+                    <ul>
+                        <li><strong>Неверный email или пароль</strong> — раскладка, Caps Lock, лишний пробел; пароль тот, что задавали в боте.</li>
+                        <li><strong>Ключ недействителен</strong> — уже использован, опечатка или не тот ключ.</li>
+                        <li><strong>Другое устройство</strong> — нужна отвязка.</li>
+                        <li><strong>Подписка неактивна</strong> — продление в боте.</li>
+                        <li><strong>Нет связи / не заданы параметры входа</strong> — интернет, повтор через минуту, не режьте соединение во время входа.</li>
+                    </ul>
+                    <div class="help-note">В поддержку пришлите время попытки и точный текст ошибки. Пароль и ключ активации в переписку вставлять не нужно.</div>
+
+                </div>
+            </div>
         </div>
     </div>
 </main>
+
 
 <footer>
     <div class="footer-main">

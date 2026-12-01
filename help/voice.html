@@ -3,9 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Голос и микрофон — Nexis AI</title>
+    <title>Голос и микрофон — справка Nexis AI</title>
+    <meta name="description" content="Настройка голоса в Nexis AI: распознавание речи, озвучка, слова активации, микрофон и решение типичных проблем.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nexis-ai.ru/help/voice.html">
+    <meta name="keywords" content="голос Nexis, микрофон, wake word, распознавание речи">
+    <meta name="author" content="Nexis AI">
     <meta name="theme-color" content="#09090b">
-    <link rel="icon" href="../icon.png">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Nexis AI">
+    <meta property="og:title" content="Голос и микрофон — справка Nexis AI">
+    <meta property="og:description" content="Настройка голоса в Nexis AI: распознавание речи, озвучка, слова активации, микрофон и решение типичных проблем.">
+    <meta property="og:url" content="https://nexis-ai.ru/help/voice.html">
+    <meta property="og:image" content="https://nexis-ai.ru/icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Голос и микрофон — справка Nexis AI">
+    <meta name="twitter:description" content="Настройка голоса в Nexis AI: распознавание речи, озвучка, слова активации, микрофон и решение типичных проблем.">
+    <meta name="twitter:image" content="https://nexis-ai.ru/icon.png">
+    <link rel="icon" href="../icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="../icon.png">
+    <link rel="manifest" href="../site.webmanifest">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -68,40 +87,110 @@
 </div>
 
 <main class="page-content">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-        <div class="prose">
-            <p class="text-accent text-xs font-medium uppercase tracking-wider mb-2">Справка</p>
-            <h1>Голос и микрофон</h1>
-            <p class="doc-meta">STT, TTS, wake-words и настройка диалога.</p>
+    <div class="help-layout">
+        <aside class="help-sidebar">
+            <div class="help-page-title">Голос</div>
+            <nav class="help-toc" role="tablist" aria-label="Разделы">
+                <button type="button" class="help-toc-item active" data-panel="stt" role="tab" aria-selected="true">Распознавание</button>
+                <button type="button" class="help-toc-item" data-panel="tts" role="tab" aria-selected="false">Озвучка</button>
+                <button type="button" class="help-toc-item" data-panel="wake" role="tab" aria-selected="false">Активация</button>
+                <button type="button" class="help-toc-item" data-panel="ptt" role="tab" aria-selected="false">Кнопка</button>
+                <button type="button" class="help-toc-item" data-panel="dialogue" role="tab" aria-selected="false">Диалог</button>
+                <button type="button" class="help-toc-item" data-panel="mic" role="tab" aria-selected="false">Микрофон</button>
+                <button type="button" class="help-toc-item" data-panel="tips" role="tab" aria-selected="false">Советы</button>
+                <button type="button" class="help-toc-item" data-panel="troubleshoot" role="tab" aria-selected="false">Проблемы</button>
+            </nav>
+        </aside>
+        <div class="help-panels">
+            <div class="help-panel active" data-panel="stt" role="tabpanel">
+                <div class="prose">
+                    <h1>Распознавание речи</h1>
+                    <p class="doc-meta">Как Nexis превращает ваш голос в текст.</p>
+                    <p>Когда микрофон активен, речь распознаётся и превращается в текст команды или реплики в диалоге. В настройках можно выбрать движок и размер модели: более крупные модели обычно точнее, но медленнее и тяжелее для ПК.</p>
+                    <p>На качество влияют микрофон, шум в комнате, дикция и язык. Русский язык поддерживается в типичной конфигурации ассистента.</p>
 
-            <h2>Распознавание речи (STT)</h2>
-            <p>По умолчанию используется <strong>faster-whisper</strong> (модель настраивается, например <code>medium</code>). Дополнительно доступен классический движок SpeechRecognition. Устройства ввода, порог энергии и чувствительность настраиваются в параметрах голоса.</p>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="tts" role="tabpanel">
+                <div class="prose">
+                    <h1>Озвучка ответов</h1>
+                    <p class="doc-meta">Голосовой ответ ассистента.</p>
+                    <p>Текст ответа можно проговаривать вслух. В настройках выбираются голос, громкость и возможность полностью выключить озвучку — останется только текст в чате.</p>
+                    <p>Если звука нет, проверьте громкость Windows, микшер приложений и что озвучка не выключена в Nexis.</p>
 
-            <h2>Синтез речи (TTS)</h2>
-            <p>Модуль синтеза озвучивает ответы ассистента. Можно выбрать устройство вывода, громкость, акценты и «ё». Загрузка TTS может быть отложенной (lazy), чтобы ускорить старт приложения.</p>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="wake" role="tabpanel">
+                <div class="prose">
+                    <h1>Слова активации</h1>
+                    <p class="doc-meta">Имя, после которого ассистент начинает слушать команду.</p>
+                    <p>В настройках задаётся список слов и коротких обращений. Произнесли имя — короткая пауза — команда. Так меньше случайных срабатываний от телевизора и разговоров в комнате.</p>
+                    <p>Лучше короткое, чёткое имя без редких созвучий с бытовой речью. Можно добавить уменьшительные варианты, если говорите по-разному.</p>
 
-            <h2>Wake-words</h2>
-            <p>Слова активации (например: «ксюша», «ассистент», «алло») включают режим прослушивания. После срабатывания ассистент отвечает короткой фразой («Слушаю вас.») и ждёт команду в течение заданного таймаута.</p>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="ptt" role="tabpanel">
+                <div class="prose">
+                    <h1>Режим кнопки</h1>
+                    <p class="doc-meta">Когда не нужен постоянный слух.</p>
+                    <p>В интерфейсе можно включать микрофон вручную. Так удобнее в шумном месте или когда рядом люди.</p>
 
-            <h2>Push-to-talk</h2>
-            <p>Альтернатива постоянному прослушиванию: удерживайте назначенную клавишу, говорите, отпускаете. Удобно в шумной среде или когда wake-word нежелателен.</p>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="dialogue" role="tabpanel">
+                <div class="prose">
+                    <h1>Диалог и паузы</h1>
+                    <p class="doc-meta">Как ощущается живой разговор.</p>
+                    <p>Пока готовится ответ, ассистент может коротко откликнуться, чтобы не было ощущения зависания. После ответа он ждёт следующую реплику в пределах настроенного времени, затем снова уходит в режим ожидания слова активации.</p>
 
-            <h2>Протоколы диалога</h2>
-            <ul>
-                <li><strong>Barge-in</strong> — речь пользователя мгновенно останавливает озвучку.</li>
-                <li><strong>Latency acknowledgement</strong> — при долгом ответе ИИ произносятся фразы-заполнители.</li>
-                <li><strong>Confirmation</strong> — важные действия требуют явного согласия.</li>
-            </ul>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="mic" role="tabpanel">
+                <div class="prose">
+                    <h1>Настройка микрофона</h1>
+                    <p class="doc-meta">Системные проверки до настройки Nexis.</p>
+                    <ol class="help-steps">
+                        <li>В параметрах Windows откройте звук → ввод и выберите правильный микрофон.</li>
+                        <li>Проверьте, что уровень не на нуле и устройство не отключено.</li>
+                        <li>Разрешите доступ к микрофону для настольных приложений, если Windows спрашивает.</li>
+                        <li>В Nexis посмотрите индикатор активности при речи.</li>
+                    </ol>
+                    <p>Гарнитура обычно стабильнее встроенного микрофона ноутбука в шумной комнате.</p>
 
-            <h2>Рекомендации</h2>
-            <ul>
-                <li>Проверьте микрофон в настройках Windows и выберите то же устройство в Nexis.</li>
-                <li>В шуме повысьте порог энергии или используйте push-to-talk.</li>
-                <li>Для лучшего качества STT предпочтительнее Whisper на GPU, если железо позволяет.</li>
-            </ul>
+                </div>
+            </div>
+            <div class="help-panel" data-panel="tips" role="tabpanel">
+                <div class="prose">
+                    <h1>Рекомендации</h1>
+                    <p class="doc-meta">Привычки, которые заметно улучшают распознавание.</p>
+                    <ul>
+                        <li>говорите законченными фразами без длинных «эээ» посередине;</li>
+                        <li>не стойте спиной к микрофону на другом конце комнаты;</li>
+                        <li>при диктовке длинного текста иногда быстрее набрать в чате;</li>
+                        <li>для точных имён файлов и адресов надёжнее текст.</li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="help-panel" data-panel="troubleshoot" role="tabpanel">
+                <div class="prose">
+                    <h1>Проблемы и решения</h1>
+                    <p class="doc-meta">Частые случаи.</p>
+                    <h2>Не слышит совсем</h2>
+                    <p>Устройство ввода Windows, разрешения, выбор микрофона в системе, индикатор в Nexis.</p>
+                    <h2>Слышит, но текст «каша»</h2>
+                    <p>Шум, слабый микрофон, слишком тихая речь, тяжёлая модель на слабом ПК (опоздание и обрезки).</p>
+                    <h2>Не реагирует на имя</h2>
+                    <p>Проверьте список слов активации и что вы не говорите слишком быстро слитно с командой.</p>
+                    <h2>Нет озвучки</h2>
+                    <p>Громкость, микшер, выключатель озвучки в настройках.</p>
+
+                </div>
+            </div>
         </div>
     </div>
 </main>
+
 
 <footer>
     <div class="footer-main">

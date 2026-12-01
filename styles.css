@@ -543,3 +543,170 @@ footer {
     .hero-title { font-size: 1.65rem; }
     .hero-video-frame { border-radius: 12px; }
 }
+
+/* Help: settings-like tabs */
+.help-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 1.75rem 1rem 3rem;
+    min-height: calc(100vh - 8rem);
+}
+@media (min-width: 640px) {
+    .help-layout { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (max-width: 860px) {
+    .help-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        min-height: 0;
+    }
+    .help-sidebar {
+        border-right: none !important;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0 !important;
+        padding-bottom: 0.75rem;
+        position: relative !important;
+        top: auto !important;
+        max-height: none !important;
+    }
+    .help-toc {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+    .help-toc-item {
+        border-left: none !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(255,255,255,0.08);
+        padding: 0.4rem 0.75rem !important;
+        font-size: 0.8rem !important;
+    }
+    .help-toc-item.active {
+        border-color: rgba(99, 102, 241, 0.5);
+        background: rgba(99, 102, 241, 0.14);
+    }
+    .help-panels { padding-left: 0 !important; }
+}
+.help-sidebar {
+    position: relative;
+    align-self: start;
+    padding-right: 1.25rem;
+    border-right: 1px solid var(--border);
+}
+.help-page-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e4e4e7;
+    padding: 0 0.65rem 0.85rem;
+    margin-bottom: 0.15rem;
+    border-bottom: 1px solid var(--border);
+}
+.help-toc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding-top: 0.65rem;
+}
+.help-toc-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #a1a1aa;
+    background: transparent;
+    border: none;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+    line-height: 1.35;
+    font-family: inherit;
+}
+.help-toc-item:hover {
+    color: #e4e4e7;
+    background: rgba(255,255,255,0.04);
+}
+.help-toc-item.active {
+    color: #fff;
+    background: rgba(99, 102, 241, 0.12);
+    border-left-color: var(--accent);
+}
+.help-panels {
+    padding-left: 2rem;
+    min-width: 0;
+}
+.help-panel {
+    display: none;
+    animation: helpFade 0.18s ease;
+}
+.help-panel.active { display: block; }
+@keyframes helpFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+.help-panel .prose { max-width: none; margin: 0; }
+.help-panel h1 {
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 0.65rem;
+}
+.help-panel .doc-meta { margin-bottom: 1.25rem; }
+.help-panel h2 {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 1.35rem 0 0.5rem;
+}
+.help-panel h2:first-of-type { margin-top: 0.25rem; }
+.help-panel h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #e4e4e7;
+    margin: 1.1rem 0 0.4rem;
+}
+.help-note {
+    margin: 1rem 0 1.15rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    background: rgba(99, 102, 241, 0.08);
+    font-size: 0.9rem;
+    color: #c4c4cc;
+    line-height: 1.55;
+}
+.help-note strong { color: #fff; }
+.help-steps {
+    counter-reset: hs;
+    list-style: none;
+    padding-left: 0;
+    margin: 0.5rem 0 1rem;
+}
+.help-steps li {
+    counter-increment: hs;
+    position: relative;
+    padding-left: 2.15rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+}
+.help-steps li::before {
+    content: counter(hs);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.2);
+    color: #c7d2fe;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

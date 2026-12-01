@@ -58,3 +58,36 @@
         if (!document.hidden) tryPlay();
     });
 })();
+
+// Help tabs (settings-style)
+(function () {
+    const root = document.querySelector('.help-layout');
+    if (!root) return;
+    const buttons = [...root.querySelectorAll('.help-toc-item[data-panel]')];
+    const panels = [...root.querySelectorAll('.help-panel[data-panel]')];
+    if (!buttons.length || !panels.length) return;
+
+    function activate(id, pushHash) {
+        buttons.forEach(b => {
+            const on = b.getAttribute('data-panel') === id;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(p => {
+            p.classList.toggle('active', p.getAttribute('data-panel') === id);
+        });
+        if (pushHash) history.replaceState(null, '', '#' + id);
+        // Always start the new tab from the top
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        const main = document.querySelector('.page-content');
+        if (main) main.scrollTop = 0;
+    }
+
+    buttons.forEach(b => {
+        b.addEventListener('click', () => activate(b.getAttribute('data-panel'), true));
+    });
+
+    const fromHash = (location.hash || '').replace(/^#/, '');
+    const exists = panels.some(p => p.getAttribute('data-panel') === fromHash);
+    activate(exists ? fromHash : buttons[0].getAttribute('data-panel'), false);
+})();
