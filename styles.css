@@ -213,7 +213,7 @@ body {
 /* Content pages */
 .page-content {
     flex: 1;
-    padding-top: 5.5rem;
+    padding-top: 4.25rem; /* tighter under fixed header */
     padding-bottom: 3rem;
 }
 .prose {
@@ -458,7 +458,7 @@ footer {
     width: 100%;
     max-width: 72rem; /* ~max-w-6xl */
     margin: 0 auto;
-    padding: 3.5rem 1.25rem 3.5rem;
+    padding: 1.75rem 1.25rem 3.5rem; /* reduced top padding to close gap under header */
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: clamp(1.5rem, 4vw, 3.5rem);
@@ -526,7 +526,7 @@ footer {
     .hero-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
-        padding: 2.5rem 1.25rem 2.75rem;
+        padding: 1.5rem 1.25rem 2.75rem;
         text-align: center;
     }
     .hero-copy {
@@ -539,7 +539,7 @@ footer {
 }
 
 @media (max-width: 640px) {
-    .hero-grid { padding: 2rem 1rem 2.25rem; gap: 1.5rem; }
+    .hero-grid { padding: 1.25rem 1rem 2.25rem; gap: 1.5rem; }
     .hero-title { font-size: 1.65rem; }
     .hero-video-frame { border-radius: 12px; }
 }
